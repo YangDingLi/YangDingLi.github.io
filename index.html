@@ -547,6 +547,17 @@
     color: var(--ink-3);
   }
 
+  .work-link {
+    color: var(--brand);
+    font-weight: 600;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .work-link:hover { color: var(--brand-deep); text-decoration: underline; }
+
   /* ===== 教育 ===== */
   .edu-row {
     display: grid;
@@ -831,7 +842,7 @@
           <span class="kicker">Selected Work</span>
           <h2>作品集</h2>
         </div>
-        <p>两个重点项目会做成可在线操作的 Demo，其余以项目说明为主。</p>
+        <p>招投标智能体已开放真实数据的在线 Demo，低代码平台的交互演示还在制作。</p>
       </div>
 
       <div class="grid-work">
@@ -842,7 +853,7 @@
               <h3>招投标智能体</h3>
               <span class="work-sub">2026.07 — 2026.12 · 独立负责人</span>
             </div>
-            <span class="badge badge--soon">Demo 建设中</span>
+            <span class="badge badge--live">在线 Demo</span>
           </div>
           <p>用 AI 工具完成功能规划、页面设计、代码开发、测试部署的全链路产品，覆盖标讯发现、立项决策、招标文件分析、标书蓝图生成等业务模块。</p>
           <ul>
@@ -857,6 +868,10 @@
             <span class="tag">Pydantic</span>
             <span class="tag">OpenAI Agents</span>
             <span class="tag">Docker</span>
+          </div>
+          <div class="work-foot">
+            <a class="work-link" href="demos/tendering/">进入在线演示 →</a>
+            <span>真实数据快照</span>
           </div>
         </article>
 
