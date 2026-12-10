@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杨顶立 · 全栈工程师</title>
+<meta name="description" content="杨顶立，全栈工程师，9 年研发经验。移动端与 Web 全栈，专注用 AI 重构软件的构建方式。作品：招投标智能体、轻翼低代码平台、智能体分身。">
+<meta name="author" content="杨顶立">
+<meta property="og:type" content="website">
+<meta property="og:title" content="杨顶立 · 全栈工程师">
+<meta property="og:description" content="9 年研发经验，从移动端到 Web 全栈，把产品从想法做到上线。">
+<meta property="og:url" content="https://yangdingli.github.io/">
+<meta property="og:image" content="https://yangdingli.github.io/assets/avatar.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b0e84'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial' font-size='36' font-weight='700' fill='%23fff' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f6f9;
+    --ink: #14161a;
+    --ink-2: #5d6572;
+    --ink-3: #8b929d;
+    --line: #e7e8ec;
+    --brand: #2f22b8;
+    --brand-deep: #1b0e84;
+    --brand-soft: #efedfd;
+    --radius: 16px;
+    --maxw: 1060px;
+    --shadow-sm: 0 1px 2px rgba(20, 22, 26, .05);
+    --shadow-md: 0 10px 30px -12px rgba(20, 22, 26, .16);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== 导航 ===== */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 62px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: .2px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: linear-gradient(140deg, var(--brand), var(--brand-deep));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .nav-links a {
+    position: relative;
+    padding: 4px 0;
+    transition: color .18s ease;
+  }
+
+  .nav-links a:hover { color: var(--brand); }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--brand);
+    transition: width .22s ease;
+  }
+
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ===== 首屏 ===== */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 88% 8%, rgba(47, 34, 184, .10), transparent 62%),
+      radial-gradient(700px 360px at 4% 92%, rgba(27, 14, 132, .07), transparent 60%),
+      var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.55fr .85fr;
+    align-items: center;
+    gap: 56px;
+    padding: 84px 0 88px;
+  }
+
+  .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 22px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .2px;
+  }
+
+  .pill--ghost {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(38px, 5.4vw, 54px);
+    line-height: 1.14;
+    letter-spacing: -.5px;
+    font-weight: 800;
+  }
+
+  .hero h1 em {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-size: .42em;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .lede {
+    margin: 22px 0 0;
+    max-width: 33em;
+    font-size: 17px;
+    color: var(--ink-2);
+  }
+
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: transform .16s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  }
+
+  .btn:hover { transform: translateY(-1px); }
+
+  .btn--primary {
+    background: linear-gradient(140deg, var(--brand), var(--brand-deep));
+    color: #fff;
+    box-shadow: 0 10px 22px -12px rgba(27, 14, 132, .8);
+  }
+
+  .btn--primary:hover { box-shadow: 0 14px 26px -12px rgba(27, 14, 132, .85); }
+
+  .btn--ghost {
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn--ghost:hover { border-color: #cfd2da; }
+
+  .hero-photo { justify-self: end; }
+
+  .hero-photo img {
+    width: 232px;
+    height: 232px;
+    object-fit: cover;
+    border-radius: 26px;
+    border: 6px solid #fff;
+    box-shadow: 0 24px 48px -22px rgba(27, 14, 132, .45), 0 2px 8px rgba(20, 22, 26, .06);
+  }
+
+  /* ===== 通用区块 ===== */
+  section { scroll-margin-top: 78px; }
+
+  .section {
+    padding: 86px 0;
+  }
+
+  .section--soft {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .kicker {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 30px);
+    letter-spacing: -.3px;
+    font-weight: 700;
+  }
+
+  .section-head p {
+    margin: 0;
+    max-width: 26em;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    text-align: right;
+  }
+
+  /* ===== 能力 ===== */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .2s ease, box-shadow .24s ease, border-color .24s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #d9dbe3;
+  }
+
+  .card-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+
+  /* ===== 经历时间线 ===== */
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--brand), var(--line));
+    border-radius: 2px;
+  }
+
+  .job {
+    position: relative;
+    padding: 26px 0;
+  }
+
+  .job + .job { border-top: 1px dashed var(--line); }
+
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 34px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--brand);
+    box-shadow: 0 0 0 4px #fff;
+  }
+
+  .job-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 14px;
+    margin-bottom: 12px;
+  }
+
+  .job-top h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .job-role {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-deep);
+    background: var(--brand-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .job-date {
+    margin-left: auto;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+  }
+
+  .job ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-2);
+    font-size: 14.5px;
+  }
+
+  .job li { margin-bottom: 5px; }
+  .job li:last-child { margin-bottom: 0; }
+
+  /* ===== 作品 ===== */
+  .grid-work {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .work {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 26px 24px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .2s ease, box-shadow .24s ease, border-color .24s ease;
+  }
+
+  .work:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .work--flag {
+    border-color: #d8d3f7;
+    background: linear-gradient(180deg, #fbfaff 0%, #fff 42%);
+  }
+
+  .work-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .work h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .work-sub {
+    display: block;
+    margin-top: 5px;
+    font-size: 12.5px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+
+  .badge {
+    flex: 0 0 auto;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #f2f3f6;
+    color: var(--ink-2);
+  }
+
+  .badge--live {
+    background: #e9f7ee;
+    color: #17794a;
+  }
+
+  .badge--soon {
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+  }
+
+  .work p {
+    margin: 0 0 14px;
+    font-size: 14.5px;
+    color: var(--ink-2);
+  }
+
+  .work ul {
+    margin: 0 0 18px;
+    padding-left: 17px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .work li { margin-bottom: 4px; }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .tag {
+    font-size: 12px;
+    color: var(--ink-2);
+    background: #f4f5f8;
+    border: 1px solid #ebecf0;
+    padding: 3px 9px;
+    border-radius: 7px;
+    letter-spacing: .2px;
+  }
+
+  .work-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  /* ===== 教育 ===== */
+  .edu-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .edu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+
+  .edu-item h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; }
+  .edu-item p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+  /* ===== 联系 ===== */
+  .contact {
+    background: linear-gradient(150deg, #1b0e84 0%, #2f22b8 58%, #3b2fc9 100%);
+    color: #fff;
+    padding: 78px 0;
+  }
+
+  .contact-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .contact h2 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3.2vw, 32px);
+    letter-spacing: -.3px;
+  }
+
+  .contact p {
+    margin: 0;
+    max-width: 34em;
+    color: rgba(255, 255, 255, .78);
+    font-size: 15px;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn--light {
+    background: #fff;
+    color: var(--brand-deep);
+    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, .6);
+  }
+
+  .btn--outline {
+    border-color: rgba(255, 255, 255, .38);
+    color: #fff;
+  }
+
+  .btn--outline:hover { background: rgba(255, 255, 255, .1); }
+
+  /* ===== 页脚 ===== */
+  .footer {
+    padding: 26px 0;
+    font-size: 13px;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer a:hover { color: var(--brand); }
+
+  /* ===== 首屏入场（纯 CSS，内容始终可见） ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hero-text > *,
+  .hero-photo {
+    animation: fadeUp .7s cubic-bezier(.22, .61, .36, 1) both;
+  }
+
+  .hero-text > *:nth-child(1) { animation-delay: .02s; }
+  .hero-text > *:nth-child(2) { animation-delay: .08s; }
+  .hero-text > *:nth-child(3) { animation-delay: .14s; }
+  .hero-text > *:nth-child(4) { animation-delay: .20s; }
+  .hero-photo { animation-delay: .12s; }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding: 60px 0 64px;
+    }
+    .hero-photo { justify-self: start; order: -1; }
+    .hero-photo img { width: 132px; height: 132px; border-radius: 20px; border-width: 5px; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-work { grid-template-columns: 1fr; }
+    .section { padding: 64px 0; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .section-head p { text-align: left; }
+  }
+
+  @media (max-width: 620px) {
+    .nav-inner { padding: 0 18px; gap: 10px; }
+    .nav-links { gap: 14px; font-size: 13px; }
+    .grid-4 { grid-template-columns: 1fr; }
+    .edu-row { grid-template-columns: 1fr; }
+    .job-date { margin-left: 0; width: 100%; }
+    .contact { padding: 58px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ===== 导航 ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">Y</span>
+      <span>杨顶立</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">能力</a>
+      <a href="#work">经历</a>
+      <a href="#portfolio">作品</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== 首屏 ===== -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="eyebrow">
+            <span class="pill">全栈工程师</span>
+            <span class="pill pill--ghost">9 年研发经验</span>
+            <span class="pill pill--ghost">长沙</span>
+          </div>
+
+          <h1>
+            杨顶立
+            <em>Yang Dingli</em>
+          </h1>
+
+          <p class="lede">
+            从移动端到 Web 全栈，把产品从想法做到上线。
+            <strong>近两年专注于用 AI 重构软件的构建方式</strong>——需求、设计、代码、部署，一个人跑通完整链路。
+          </p>
+
+          <div class="actions">
+            <a class="btn btn--primary" href="#portfolio">查看作品 →</a>
+            <a class="btn btn--ghost" href="assets/杨顶立-全栈工程师-简历.pdf" download>下载简历</a>
+            <a class="btn btn--ghost" href="mailto:m13120320322@163.com">邮件联系</a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img src="assets/avatar.jpg" alt="杨顶立的照片" width="360" height="360">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 能力 ===== -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Capabilities</span>
+          <h2>我擅长什么</h2>
+        </div>
+        <p>产品、设计、前后端到部署，一个人可以完整交付一个可用的系统。</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <div class="card-ico">全</div>
+          <h3>全栈交付</h3>
+          <p>独立完成产品规划、交互与视觉设计、前端与移动端开发、后端接口和部署，不需要把链路拆给多个角色。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico">AI</div>
+          <h3>AI 应用落地</h3>
+          <p>招投标智能体、智能体分身、AI 产研流水线，把大模型能力封装进真实业务流程，而不是停在 Demo。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico">端</div>
+          <h3>移动端出身</h3>
+          <p>Android、iOS、Flutter 九年积累，做过社交、音视频、低代码等从 0 到 1 的产品，对性能与体验敏感。</p>
+        </article>
+
+        <article class="card">
+          <div class="card-ico">规</div>
+          <h3>工程规范意识</h3>
+          <p>坚持写文档、定规范。用 AI 提效的前提是有约束，反对用 AI 产出「看起来能跑的垃圾」。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 工作经历 ===== -->
+  <section class="section section--soft" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Experience</span>
+          <h2>工作经历</h2>
+        </div>
+        <p>三段经历，从 Android 工程师做到同时负责三条产品线的全栈负责人。</p>
+      </div>
+
+      <div class="timeline">
+        <article class="job">
+          <div class="job-top">
+            <h3>北京零壹视界科技有限公司</h3>
+            <span class="job-role">全栈</span>
+            <span class="job-date">2024.01 — 至今</span>
+          </div>
+          <ul>
+            <li>移动端低代码平台负责人：产品功能规划、技术架构、页面设计、前端与移动端开发。</li>
+            <li>智能体分身产品负责人：产品前期功能规划与页面设计，研究 AI 组织的协作方式。</li>
+            <li>招投标智能体项目负责人：功能设计、页面设计与前后端代码开发。</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <h3>湖南亚信软件有限公司</h3>
+            <span class="job-role">iOS</span>
+            <span class="job-date">2021.08 — 2024.01</span>
+          </div>
+          <ul>
+            <li>参与多个外包项目的 iOS 业务开发。</li>
+            <li>负责新技术方向预研，包括音视频拍摄与剪辑、蓝牙设备通信。</li>
+            <li>参与移动端低代码方向的技术预研。</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <h3>北京我声我视科技有限公司</h3>
+            <span class="job-role">Android</span>
+            <span class="job-date">2017.07 — 2021.07</span>
+          </div>
+          <ul>
+            <li>负责 C 端社交类 APP 的 Android 与 iOS 双端开发。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 作品 ===== -->
+  <section class="section" id="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Selected Work</span>
+          <h2>作品集</h2>
+        </div>
+        <p>两个重点项目会做成可在线操作的 Demo，其余以项目说明为主。</p>
+      </div>
+
+      <div class="grid-work">
+
+        <article class="work work--flag">
+          <div class="work-head">
+            <div>
+              <h3>招投标智能体</h3>
+              <span class="work-sub">2026.07 — 2026.12 · 独立负责人</span>
+            </div>
+            <span class="badge badge--soon">Demo 建设中</span>
+          </div>
+          <p>用 AI 工具完成功能规划、页面设计、代码开发、测试部署的全链路产品，覆盖标讯发现、立项决策、招标文件分析、标书蓝图生成等业务模块。</p>
+          <ul>
+            <li>21 份故事线文档梳理模块边界与状态流转，输出完整 Design 规范</li>
+            <li>基于 ontology 本体论构建领域模型，明确实体、关系、规则与事件</li>
+            <li>智能体架构支持全链路可追溯、人工可审核的机器协作</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">React 19</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Pydantic</span>
+            <span class="tag">OpenAI Agents</span>
+            <span class="tag">Docker</span>
+          </div>
+        </article>
+
+        <article class="work work--flag">
+          <div class="work-head">
+            <div>
+              <h3>轻翼 · 移动端低代码平台</h3>
+              <span class="work-sub">2024.01 — 2026.01 · 负责人</span>
+            </div>
+            <span class="badge badge--soon">Demo 建设中</span>
+          </div>
+          <p>基于 Flutter 的低代码 SaaS 平台：用户在网页上拖拽搭建自己的 APP，一键发布后手机上立即运行。</p>
+          <ul>
+            <li>设计领域特定语言 DSL，Web 端产出 JSON，APP 端拉取后动态渲染与执行交互</li>
+            <li>APP 内语音指令经 AI 意图识别，自动完成页面跳转与数据填充</li>
+            <li>支持租户、组织、权限等 SaaS 能力，独立完成规划、设计、双端开发与测试</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Flutter</span>
+            <span class="tag">DSL</span>
+            <span class="tag">动态渲染</span>
+            <span class="tag">SaaS 多租户</span>
+          </div>
+          <div class="work-foot">
+            <span>成果：4 个 G 端项目私有化部署，2 个 C 端 APP 上架</span>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-head">
+            <div>
+              <h3>智能体分身</h3>
+              <span class="work-sub">2026.01 — 2026.04 · 负责人</span>
+            </div>
+            <span class="badge">已交付</span>
+          </div>
+          <p>面向精英人群的数字分身产品：把个人的知识与其他数字资产转成 AI 可读写的上下文，分身可以代表本人做商务沟通与社交。</p>
+          <ul>
+            <li>打造分身的多元形象与养成体系，装载知识库构建「分身的大脑」</li>
+            <li>分身动态名片可分享到微信，好友可直接与分身对话</li>
+            <li>分身旅行场景：代用户外出搜集商机、拜访客户、调查行业情报</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">产品规划</span>
+            <span class="tag">UI 设计</span>
+            <span class="tag">知识库</span>
+            <span class="tag">Agent</span>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-head">
+            <div>
+              <h3>企业资产管理智能体</h3>
+              <span class="work-sub">2026.06 — 2026.07 · 个人研究</span>
+            </div>
+            <span class="badge">实验项目</span>
+          </div>
+          <p>基于 hermes-agent 构建的「自我思考型工作者 × AI 共生」数字资产自进化系统，打通数据采集、存储、加工分析、检索应用、决策反馈的闭环。</p>
+          <ul>
+            <li>部署团队 Agent 维护 wiki，定时任务自动分析各仓库提交记录并生成周报</li>
+            <li>打通钉钉机器人，员工可向 Agent 提问、发消息、写文档</li>
+            <li>通过 matrix 服务让本地个人 Agent 与云管家、云专家通信</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">hermes-agent</span>
+            <span class="tag">钉钉机器人</span>
+            <span class="tag">Matrix</span>
+            <span class="tag">LLM Wiki</span>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-head">
+            <div>
+              <h3>AI 产研流水线</h3>
+              <span class="work-sub">2026.04 — 2026.05 · 个人研究</span>
+            </div>
+            <span class="badge">实验项目</span>
+          </div>
+          <p>把项目生命周期原子化，为需求分析、市场调研、功能设计、UI 设计、代码实现、测试各阶段定义节点规范与产物要求，逐步升级为 AI 全自动生成应用的流水线。</p>
+          <ul>
+            <li>调研 GitHub 上各类 Skills 并综合各家所长，定义统一的节点规范</li>
+            <li>构建脚手架仓库与技能仓库，新工程可从脚手架快速启动</li>
+            <li>规范在负责的项目中落地，团队统一用 Skills 完成代码提交与协作</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Skills 规范</span>
+            <span class="tag">工程化</span>
+            <span class="tag">自动化流水线</span>
+          </div>
+        </article>
+
+        <article class="work">
+          <div class="work-head">
+            <div>
+              <h3>同娱 APP（Android / iOS）</h3>
+              <span class="work-sub">2017.07 — 2021.06 · 研发</span>
+            </div>
+            <span class="badge">已上线</span>
+          </div>
+          <p>社交娱乐类 APP，包含同娱墙、扩列墙、即时通讯、视频编辑、音视频通话、实时屏幕分享、多端视频同步播放与钱包等功能。</p>
+          <ul>
+            <li>设计 UI 框架，实现一键更改语言、主题与模块结构</li>
+            <li>基于 ExoPlayer 设计视频同步框架，实现多端同步播放</li>
+            <li>WebRTC + ReplayKit 实现实时屏幕分享与全局录制推流</li>
+            <li>完成支付与厂商推送集成、代码混淆，并成功上架 App Store</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Android</span>
+            <span class="tag">iOS</span>
+            <span class="tag">WebRTC</span>
+            <span class="tag">ExoPlayer</span>
+            <span class="tag">Flutter 混编</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 教育 ===== -->
+  <section class="section section--soft" id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Education</span>
+          <h2>教育与资质</h2>
+        </div>
+      </div>
+
+      <div class="edu-row">
+        <div class="edu-item">
+          <div class="card-ico">校</div>
+          <div>
+            <h3>北京邮电大学 · 通信工程</h3>
+            <p>本科 · 2013 — 2017</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="card-ico">证</div>
+          <div>
+            <h3>大学英语六级（CET-6）</h3>
+            <p>可阅读英文技术文档与论文</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 联系 ===== -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div>
+          <h2>聊聊产品、AI 或者机会</h2>
+          <p>如果你在找一个能把想法独立做出来的全栈工程师，或者想交流 AI 应用落地的实践，欢迎直接联系我。</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn--light" href="mailto:m13120320322@163.com">m13120320322@163.com</a>
+          <a class="btn btn--outline" href="https://github.com/YangDingLi" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer wrap">
+  <span>© <span id="year">2026</span> 杨顶立 · 全栈工程师</span>
+  <span>本站由 GitHub Pages 托管 · <a href="https://github.com/YangDingLi/YangDingLi.github.io" target="_blank" rel="noopener">源码</a></span>
+</footer>
+
+<script>
+  // 年份
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
