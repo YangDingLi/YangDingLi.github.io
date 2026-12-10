@@ -1,0 +1,1 @@
+var e=`tendering_agent_token`;function t(t){let n={};t&&new Headers(t).forEach((e,t)=>{n[t]=e});let r=localStorage.getItem(e);return r&&(n.Authorization=`Bearer ${r}`),n}function n(t={}){let n=new Headers(t.headers||{}),r=localStorage.getItem(e);return r&&!n.has(`Authorization`)&&n.set(`Authorization`,`Bearer ${r}`),{...t,headers:n}}export{n,t};

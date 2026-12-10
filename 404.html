@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>页面跳转中…</title>
+  <style>
+    body { margin: 0; height: 100vh; display: grid; place-items: center; background: #f8faf7; color: #263238; font-family: system-ui, -apple-system, "PingFang SC", sans-serif; }
+    .tip { font-size: 14px; }
+    a { color: #1b0e84; }
+  </style>
+</head>
+<body>
+  <p class="tip">页面跳转中，<a id="fallback" href="/">点这里继续</a></p>
+  <script>
+    (function () {
+      var path = location.pathname + location.search;
+      // 作品集演示是单页应用，静态托管没有路由回退，这里把原路径带回去再跳转
+      if (path.indexOf('/demos/tendering') === 0) {
+        try { sessionStorage.setItem('demo_pending_route', path) } catch (e) {}
+        location.replace('/demos/tendering/');
+        return;
+      }
+      document.getElementById('fallback').setAttribute('href', '/');
+    })();
+  </script>
+</body>
+</html>

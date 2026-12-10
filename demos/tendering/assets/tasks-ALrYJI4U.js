@@ -1,0 +1,1 @@
+import{t as e}from"./client-D3unLbuA.js";async function t(t){let{data:n}=await e.get(`/tasks/${t}`);return n}export{t};

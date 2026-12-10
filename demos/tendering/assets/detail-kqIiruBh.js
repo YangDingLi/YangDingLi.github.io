@@ -1,0 +1,1 @@
+import{r as e}from"./Button-o02RMv8f.js";import t from"./Detail-z1LX2fs3.js";var n=e();function r(){return(0,n.jsx)(t,{})}export{r as default};
