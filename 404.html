@@ -30,13 +30,6 @@
         return;
       }
 
-      // 低代码预览态：/preview/<appId>-<pageId> 这类页面路由，回退到该应用入口
-      var m = path.match(/^\/preview\/(\d+)(-\d+)?\/?/)
-      if (m) {
-        location.replace('/preview/' + m[1] + '/' + location.search + location.hash);
-        return;
-      }
-
       document.getElementById('fallback').setAttribute('href', '/');
     })();
   </script>
