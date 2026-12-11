@@ -15,12 +15,28 @@
   <script>
     (function () {
       var path = location.pathname + location.search;
-      // 作品集演示是单页应用，静态托管没有路由回退，这里把原路径带回去再跳转
+
+      // 招投标作品集：前端是单页应用，静态托管没有路由回退，把原路径带回去再跳转
       if (path.indexOf('/demos/tendering') === 0) {
         try { sessionStorage.setItem('demo_pending_route', path) } catch (e) {}
         location.replace('/demos/tendering/');
         return;
       }
+
+      // 低代码设计态：Flutter 用路径路由（/design/home、/design/main），回退到入口页由其内部还原路由
+      if (path.indexOf('/demos/lowcode/design') === 0) {
+        try { sessionStorage.setItem('lc_pending_route', path) } catch (e) {}
+        location.replace('/demos/lowcode/design/index.html');
+        return;
+      }
+
+      // 低代码预览态：/preview/<appId>-<pageId> 这类页面路由，回退到该应用入口
+      var m = path.match(/^\/preview\/(\d+)(-\d+)?\/?/)
+      if (m) {
+        location.replace('/preview/' + m[1] + '/' + location.search + location.hash);
+        return;
+      }
+
       document.getElementById('fallback').setAttribute('href', '/');
     })();
   </script>
